@@ -83,6 +83,7 @@
     protontricks
     btop
     bat
+    signal-desktop
   ];
 
   # Rocq path for stdlib

@@ -2,3 +2,4 @@ theming (fuzzel, waybar, niri, wlr-which-key, hyprlock)
 waybar spotify
 layout improvements
 switch off xfce (need autostart nm-applet + bluetooth, display settings, notifications (mako))
+fn keys
