@@ -269,6 +269,8 @@
 
           background-color = "transparent";
 
+          default-column-width = {};
+
           preset-column-widths = [
             { proportion = 1.0 / 3.0; }
             { proportion = 0.5; }
@@ -347,7 +349,12 @@
           backdrop-color = "#b2e4ff";
         };
 
-        gestures.hot-corners.enable = false;
+        gestures.hot-corners = {
+          top-left = false;
+          top-right = false;
+          bottom-left = false;
+          bottom-right = false;
+        };
 
         binds =
           let which-key = name: settings:
