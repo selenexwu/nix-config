@@ -31,7 +31,10 @@
     enable = true;
 
     displayManager = {
-      lightdm.enable = true;
+      lightdm = {
+        enable = true;
+        extraConfig = "minimum-vt = 7";
+      };
     };
     desktopManager = {
       xterm.enable = false;
