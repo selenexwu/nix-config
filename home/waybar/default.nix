@@ -22,18 +22,17 @@
         spacing = 4;
         modules-left = ["niri/workspaces"];
         modules-center = [];
-        modules-right = ["custom/xfce-notif" "backlight" "battery" "pulseaudio" "clock" "tray"];
-        "custom/xfce-notif" = {
-          exec = pkgs.writeShellScript "waybar-xfce-notif" ''
-            DND=$(${pkgs.xfconf}/bin/xfconf-query -c xfce4-notifyd -p /do-not-disturb)
-            if [ "$DND" = "false" ]; then
-               echo '{"alt": "on"}'
-            else
+        modules-right = ["custom/notifications" "backlight" "battery" "pulseaudio" "clock" "tray"];
+        "custom/notifications" = {
+          exec = pkgs.writeShellScript "waybar-notifications" ''
+            if ${pkgs.mako}/bin/makoctl mode | ${pkgs.gnugrep}/bin/grep -qx do-not-disturb; then
                echo '{"alt": "off"}'
+            else
+               echo '{"alt": "on"}'
             fi
           '';
-          on-click = pkgs.writeShellScript "waybar-xfce-notif-click" ''
-            ${pkgs.xfconf}/bin/xfconf-query -c xfce4-notifyd -p /do-not-disturb -T
+          on-click = pkgs.writeShellScript "waybar-notifications-click" ''
+            ${pkgs.mako}/bin/makoctl mode -t do-not-disturb
           '';
           interval = "once";
           format = "{icon}";

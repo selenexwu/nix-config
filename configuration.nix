@@ -17,25 +17,24 @@
     "/share/xdg-desktop-portal" # xdg portal + home manager needs this apparently
   ];
 
-  services.displayManager.defaultSession = "xfce-wayland";
+  services.displayManager.defaultSession = "niri";
+
+  # Registers the niri session with the display manager. Uses the same niri
+  # package as home-manager so there is only one version installed.
+  programs.niri = {
+    enable = true;
+    package = config.home-manager.users.selene.programs.niri.package;
+  };
 
   services.xserver = {
     # Enable the X11 windowing system.
     enable = true;
 
-    # Enable the XFCE Desktop Environment with i3.
     displayManager = {
       lightdm.enable = true;
     };
     desktopManager = {
       xterm.enable = false;
-      xfce = {
-        enable = true;
-        noDesktop = true;
-        enableXfwm = false;
-        enableWaylandSession = true;
-        waylandSessionCompositor = "niri-session";
-      };
     };
     windowManager.i3 = {
       enable = true;
@@ -65,6 +64,16 @@
   environment.sessionVariables = { LIBVA_DRIVER_NAME = "iHD"; };
 
   services.blueman.enable = true;
+  programs.nm-applet.enable = true;
+
+  # Previously pulled in by the XFCE module
+  services.gvfs.enable = true; # trash, network shares and MTP in file managers
+  services.udisks2.enable = true; # mounting removable drives
+  services.upower.enable = true;
+  services.system-config-printer.enable = true;
+  services.gnome.glib-networking.enable = true; # TLS for GTK apps
+  services.colord.enable = true;
+  programs.gdk-pixbuf.modulePackages = [ pkgs.librsvg ]; # SVG icons in GTK apps
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget
@@ -93,11 +102,12 @@
     dedicatedServer.openFirewall = true;
   };
 
-  i18n.inputMethod = {
-    enable = true;
-    type = "ibus";
-    ibus.engines = with pkgs.ibus-engines; [ rime m17n ];
-  };
+  # Chinese input
+  # i18n.inputMethod = {
+  #   enable = true;
+  #   type = "ibus";
+  #   ibus.engines = with pkgs.ibus-engines; [ rime m17n ];
+  # };
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.

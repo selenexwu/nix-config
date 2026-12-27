@@ -17,7 +17,15 @@
     slurp
     satty
     wl-clipboard-rs
+    wdisplays
   ];
+
+  # used by screenshot keybind and just generally nice
+  xdg.userDirs = {
+    enable = true;
+    createDirectories = true;
+    setSessionVariables = false;
+  };
 
   xdg.portal = {
     enable = true;
@@ -77,6 +85,30 @@
           before_sleep_cmd = "loginctl lock-session";
         };
         listner = [];
+      };
+    };
+
+    # Password prompts for apps that need root
+    polkit-gnome.enable = true;
+
+    # Notifications (started over D-Bus by the first notification)
+    mako = {
+      enable = true;
+      settings = {
+        font = "Fantasque Sans Mono 11";
+        background-color = "#282a36";
+        text-color = "#f8f8f2";
+        border-color = "#bd93f9";
+        border-size = 2;
+        border-radius = 8;
+        default-timeout = 8000;
+        "urgency=critical" = {
+          border-color = "#ff5555";
+          default-timeout = 0;
+        };
+        "mode=do-not-disturb" = {
+          invisible = true;
+        };
       };
     };
   };
@@ -202,8 +234,6 @@
               { command = sh ++ [ "systemctl --user start waybar.service" ]; }
               { command = sh ++ [ "systemctl --user start swaybg.service" ]; }
               { command = sh ++ [ "systemctl --user start hypridle.service" ]; }
-              # { command = sh ++ [ "sleep 1 && blueman-applet" ]; }
-              { command = [ "nm-applet" ]; }
             ];
 
         outputs = {
