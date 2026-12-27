@@ -59,7 +59,9 @@
 
 (package! opam-switch-mode :disable t)
 
-(package! typst-ts-mode :recipe (:host codeberg :repo "meow_king/typst-ts-mode"))
+;; (package! typst-ts-mode :recipe (:host codeberg :repo "meow_king/typst-ts-mode"))
+;; Temporary fix until https://codeberg.org/meow_king/typst-ts-mode/pulls/106 is merged
+(package! typst-ts-mode :recipe (:host codeberg :repo "YTG123/typst-ts-mode" :branch "fix-autoload"))
 (package! typst-preview
   :recipe (:host github :repo "havarddj/typst-preview.el"))
 (package! tip :recipe (:host sourcehut :repo "mafty/tip"))

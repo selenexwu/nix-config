@@ -60,7 +60,7 @@
     discord
     spotify
     baobab
-    texlive.combined.scheme-full
+    texliveFull
     slack
     godot_4
     elan
@@ -122,7 +122,7 @@
     settings = {
       user = {
         name  = "Selene";
-        email = "sebastianxwu@gmail.com";
+        email = "me@selene.foo";
       };
       init.defaultBranch = "main";
     };

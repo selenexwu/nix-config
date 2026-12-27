@@ -137,7 +137,7 @@
 
     settings = {
       # Enable flakes and new 'nix' command
-      experimental-features = "nix-command flakes";
+      experimental-features = ["nix-command" "flakes"];
       # Deduplicate and optimize nix store
       auto-optimise-store = true;
     };
@@ -204,6 +204,8 @@
 
   # Enable CUPS to print documents.
   services.printing.enable = true;
+  # Enable samba for printing over samba
+  services.samba.enable = true;
 
   # Enable sound with pipewire.
   # sound.enable = true;

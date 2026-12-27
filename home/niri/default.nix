@@ -5,8 +5,8 @@
 
   home.packages = with pkgs; [
     xwayland-satellite
-    xdg-desktop-portal-gtk
-    xdg-desktop-portal-gnome
+    # xdg-desktop-portal-gtk
+    # xdg-desktop-portal-gnome
     nautilus
     gnome-keyring
     bibata-cursors
@@ -22,6 +22,7 @@
   xdg.portal = {
     enable = true;
     xdgOpenUsePortal = true;
+    configPackages = [ ];
     config = {
       common = {
         default = [
@@ -34,12 +35,15 @@
           "gtk"
           "gnome"
         ];
+        "org.freedesktop.impl.portal.ScreenCast" = [
+          "gnome"
+        ];
       };
     };
-    # extraPortals = [
-    #     pkgs.xdg-desktop-portal-wlr
-    #     pkgs.xdg-desktop-portal-gtk
-    # ];
+    extraPortals = [
+        pkgs.xdg-desktop-portal-gnome
+        pkgs.xdg-desktop-portal-gtk
+    ];
   };
 
   systemd.user.services = {
@@ -57,6 +61,11 @@
         Restart = "on-failure";
       };
     };
+    # xdg-desktop-portal-gnome = {
+    #   Service.Environment = [
+    #     "GDK_BACKEND=wayland"
+    #   ];
+    # };
   };
 
   services = {
@@ -307,6 +316,8 @@
         overview = {
           backdrop-color = "#b2e4ff";
         };
+
+        gestures.hot-corners.enable = false;
 
         binds =
           let which-key = name: settings:
